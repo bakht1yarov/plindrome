@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    body {
+      background: #8e44ad;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .wrapper {
+      background: #fff;
+      color: #333;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 400px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .inputs {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      border-radius: 5px;
+      border: 1px solid #999;
+      outline: none;
+      font-size: 16px;
+      padding: 0 15px;
+      box-sizing: border-box;
+      transition: 0.2s;
+    }
+
+    input:focus { border-color: #8e44ad; }
+
+    button {
+      width: 100%;
+      height: 50px;
+      border: none;
+      background: #8e44ad;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #732d91; }
+
+    p {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    p span { color: #8e44ad; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Palindrome Checker</h1>
+    <div class="inputs">
+      <input type="text" id="filter" spellcheck="false" placeholder="Enter text or number">
+      <button id="btn">Check Palindrome</button>
+    </div>
+    <p class="info-txt"></p>
+  </div>
+
+  <script>
+    const filterInput = document.getElementById("filter");
+    const checkBtn = document.getElementById("btn");
+    const infoTxt = document.querySelector(".info-txt");
+
+    checkBtn.addEventListener("click", () => {
+      let filterWord = filterInput.value.replace(/[^A-Z0-9]/ig, "").toLowerCase();
+      
+      if (!filterWord) {
+        infoTxt.style.display = 'block';
+        infoTxt.innerHTML = `Please enter a word or phrase!`;
+        infoTxt.style.color = 'red';
+        return;
+      }
+      infoTxt.style.color = '#333';
+      
+      let reverseWord = filterWord.split("").reverse().join("");
+      infoTxt.style.display = "block";
+      
+      if(filterWord !== reverseWord) {
+        infoTxt.innerHTML = `No, <span>'${filterInput.value}'</span> is not a palindrome.`;
+      } else {
+        infoTxt.innerHTML = `Yes, <span>'${filterInput.value}'</span> is a palindrome!`;
+      }
+    });
+
+    filterInput.addEventListener("keyup", (e) => {
+      if(e.key === "Enter") checkBtn.click();
+      if(e.target.value === "") infoTxt.style.display = "none";
+    });
+  </script>
+</body>
+</html>
